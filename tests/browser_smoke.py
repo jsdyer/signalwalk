@@ -31,6 +31,22 @@ def main():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                assert "16 dB stronger" in page.inner_text("#difference")
+                page.get_by_role("button",name="Exit",exact=True).click()
+                assert "Exit" in page.inner_text("#axisHelp")
+                page.get_by_role("button",name="A gap in the recording").click()
+                assert "No pair" in page.inner_text("#difference")
+                page.locator("#cursor").evaluate("e=>{e.value=20;e.dispatchEvent(new Event('input'))}")
+                assert "+20 s" in page.inner_text("#offset")
+                page.click("#centre")
+                assert page.inner_text("#offset")=="0 s"
+                with page.expect_download() as simulated:
+                    page.click("#export")
+                assert "Simulated" in json.loads(simulated.value.path().read_text())["example"]
+                page.set_viewport_size({"width":390,"height":844})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(screenshots/"example.png"),full_page=True)
+                page.set_viewport_size({"width":1280,"height":1000})
                 stamp="2026-10-10T09:00:"
                 lte="deviceTime,eci,rsrp,servingCell,latitude,deviceSerialNumber\n"+stamp+"00Z,12345678,-95,true,10.123,privateDevice\n"+stamp+"30Z,12345679,-101,true,10.123,privateDevice"
                 phone="deviceTime,simState,networkRegistrationInfo\n"+stamp+'21Z,READY,"[{""domain"":""PS"",""reject_cause"":8}]"'
@@ -44,6 +60,10 @@ def main():
                 assert "Private landmark" in page.locator("#axisHelp").inner_text()
                 assert "reject cause 8" in page.locator("#near").inner_text()
                 assert "serving cell changed" in page.locator("#records").inner_text()
+                page.get_by_role("button",name="Changing serving cells").click()
+                assert "Private landmark" not in page.inner_text("#axisHelp")
+                page.click("#own")
+                assert "Private landmark" in page.inner_text("#axisHelp")
                 with page.expect_download() as download:
                     page.click("#export")
                 out=download.value.path().read_text()

@@ -1,9 +1,18 @@
 {
   "id": "signalwalk",
   "title": "Signal Walk",
-  "description": "Align two Android cellular surveys at named checkpoints to compare signal, serving-cell changes and phone state.",
+  "description": "Explore simulated LTE and 5G walks or compare your own Android surveys. Align landmarks to see signal differences, serving-cell changes and gaps.",
   "category": "liminal-tools",
-  "tags": ["Network Survey", "Android", "cellular", "LTE", "5G", "signal strength", "registration", "CSV"],
+  "tags": [
+    "Network Survey",
+    "Android",
+    "cellular",
+    "LTE",
+    "5G",
+    "signal strength",
+    "registration",
+    "CSV"
+  ],
   "icon": "radio-tower",
   "url": "/signalwalk/",
   "source": "https://github.com/jsdyer/signalwalk",
@@ -12,6 +21,21 @@
   "data_info": {
     "mode": "local",
     "detail": "Android Network Survey LTE, NR and phone-state CSVs are read in your browser.",
-    "probes": [{"label":"CSV formats checked","url":"https://coolcode.ca/signalwalk/data/formats.json","path":["reviewed"],"count_at":{"path":["formats"],"measure":"length","unit":"CSV formats"}}]
+    "probes": [
+      {
+        "label": "CSV formats checked",
+        "url": "https://coolcode.ca/signalwalk/data/formats.json",
+        "path": [
+          "reviewed"
+        ],
+        "count_at": {
+          "path": [
+            "formats"
+          ],
+          "measure": "length",
+          "unit": "CSV formats"
+        }
+      }
+    ]
   }
 }

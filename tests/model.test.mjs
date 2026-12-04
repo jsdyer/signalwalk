@@ -26,3 +26,14 @@ test('malformed files, gaps, missing state and time zones',()=>{
   const state=parseLog('timestamp,registrationState\n'+t+',OUT_OF_SERVICE').events[0];
   assert.equal(state.details,'OUT OF SERVICE');
 });
+
+import {scenarios,exampleWalk,nearest} from '../web/scenarios.mjs';
+test('simulations align real offsets, preserve gaps and distinguish a serving change',()=>{
+ const sample=id=>scenarios.find(s=>s.id===id);
+ const garage=sample('garage').walks.map(exampleWalk);
+ assert.equal(nearest(garage[1],70000,'LTE').power-nearest(garage[0],50000,'LTE').power,16);
+ assert.equal(nearest(exampleWalk(sample('gap').walks[0]),50000,'LTE'),null);
+ assert.ok(nearest(exampleWalk(sample('handoff').walks[0]),40000,'LTE').changed);
+ assert.equal(nearest(exampleWalk({LTE:[-95]}),15001,'LTE'),null);
+ assert.equal(nearest(exampleWalk({LTE:[-95]}),15000,'LTE').power,-95);
+});

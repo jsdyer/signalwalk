@@ -3,7 +3,7 @@
 [Open Signal Walk](https://coolcode.ca/signalwalk/) to compare two walks from Android Network Survey at the same physical checkpoints. Select files from your own device. All parsing, drawing and export run in your browser. Closing the tab clears the session.
 
 <!-- coolcode:guide -->
-Select each walk’s LTE, NR and phone-state CSVs together, then enter the elapsed time for the same landmark in both recordings. The report uses relative times and numeric checkpoint labels so locations and identifiers stay out of the export.
+Explore the simulated garage, serving-cell change and tunnel gap without files. Choose a landmark and move the time slider to compare nearby readings. For your own measurements, select each walk’s LTE, NR and phone-state CSVs together, then enter the elapsed time for the same landmark in both recordings. The report uses relative times and numeric checkpoint labels so locations and identifiers stay out of the export.
 <!-- /coolcode:guide -->
 
 ## Record and compare
@@ -21,6 +21,12 @@ Phone-state CSVs contain an array of registration-information objects. Some incl
 The JSON report exports relative offsets, known role, power, a change flag and recognized phone-state fields. It excludes network and cell identifiers, coordinates, SIM slot, device and mission identifiers, original timestamps, filenames and user-entered checkpoint text. Recorded times and radio observations may still be distinctive. The application keeps logs in memory. CoolCode counts page opens by tool ID. The count excludes recordings, cell observations and checkpoint names.
 
 The current import headers follow the [official CSV manual](https://networksurvey.app/manual/data-logging/csv/) and the [Android phone-state logger](https://github.com/christianrowlands/android-network-survey/blob/develop/networksurvey/src/main/java/com/craxiom/networksurvey/logging/PhoneStateCsvLogger.java). Format review dates are recorded in `web/data/formats.json`. The app processes user-selected recordings on demand.
+
+## Expand or customize
+
+The opening walks are invented examples. Open [the garage](https://coolcode.ca/signalwalk/#garage), [the serving-cell change](https://coolcode.ca/signalwalk/#handoff) or [the recording gap](https://coolcode.ca/signalwalk/#gap). The dashed line marks the alignment point. Move the solid cursor to compare the nearest observations within 15 seconds. Compare the actual offsets and serving roles before interpreting a difference. A single pair cannot establish coverage or explain a dropped call.
+
+Edit the scenario list in `web/scenarios.mjs` to add examples. Use a unique fragment ID, two walks with power samples every ten seconds, null for gaps, optional switch and phone times in seconds, and named checkpoints with one elapsed time per walk. The example link restores the original scenario. User edits stay local. Example reports carry a simulation marker. Loading a personal recording switches both sides back to the personal session. Switching examples leaves personal walks and checkpoints in tab memory. Run the checks below and push to main for publication. No scheduled refresh is needed.
 
 ## Development
 
