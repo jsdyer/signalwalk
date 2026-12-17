@@ -31,3 +31,9 @@ Edit the scenario list in `web/scenarios.mjs` to add examples. Use a unique frag
 ## Development
 
 Run `node --test tests/*.test.mjs`, `python -m unittest discover -s tests` and `python scripts/build.py`. Serve `dist/` with a local HTTP server. GitHub Actions exercises project-subpath imports and exports in Chromium before deploying. Test inputs are schema fixtures and are never presented as field recordings.
+
+### Verify the CSV importer
+
+The three files in `tests/fixtures/` are fabricated examples of the column layouts in the [Network Survey CSV manual](https://networksurvey.app/manual/data-logging/csv/). They contain no personal recordings. The existing Node test step imports each file with the browser parser and checks the same data with columns and rows reversed. It also checks blank readings, registration details, cell changes, and redaction in the exported report.
+
+[Fixture results](https://coolcode.ca/signalwalk/data/verified-formats.json) count nonblank input records after the header. Each fixture has three usable timestamps and one invalid timestamp. A valid observation can lack a power reading or registration state. The counts describe these examples only. The review date is the format registry date. To update a layout, check the published columns and version, revise the fixture and expected observations, update both JSON files in `web/data/`, then run the development checks above before publishing.

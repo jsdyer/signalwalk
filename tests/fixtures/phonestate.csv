@@ -1,0 +1,8 @@
+# version=synthetic
+# CSV Version=0.4.0
+deviceTime,latitude,longitude,altitude,speed,accuracy,missionId,recordNumber,simState,simOperator,networkRegistrationInfo,deviceSerialNumber,slot,nonTerrestrialNetwork,locationAge
+2026-12-01T11:50:02.125Z,"12,34567",-98.12345,,,,synthetic-mission,3,READY,00101,,synthetic-device,17,,
+bad-time,"12,34567",-98.12345,,,,synthetic-mission,4,READY,00101,"[{""domain"":""PS"",""accessNetworkTechnology"":""LTE"",""cell_identity_lte"":{""eci"":12345678}}]",synthetic-device,17,,
+
+2026-12-01T11:50:00.125Z,"12,34567",-98.12345,,,,synthetic-mission,1,READY,00101,"[{""domain"":""PS"",""accessNetworkTechnology"":""LTE"",""cell_identity_lte"":{""eci"":12345678},""registrationState"":""HOME""}]",synthetic-device,17,,
+2026-12-01T11:50:01.125Z,"12,34567",-98.12345,,,,synthetic-mission,2,READY,00101,"[{""domain"":""PS"",""accessNetworkTechnology"":""LTE"",""cell_identity_lte"":{""eci"":12345678},""rejectCause"":8}]",synthetic-device,17,,

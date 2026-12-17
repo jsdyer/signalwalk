@@ -1,0 +1,8 @@
+# version=synthetic
+# CSV Version=0.6.0
+deviceTime,latitude,longitude,altitude,speed,accuracy,missionId,recordNumber,groupNumber,mcc,mnc,tac,eci,earfcn,pci,rsrp,rsrq,ta,servingCell,lteBandwidth,provider,signalStrength,cqi,slot,snr,deviceSerialNumber,locationAge,plmn,connectionStatus,cellBandwidthsKhz
+2026-12-01T11:50:02.125Z,"12,34567",-98.12345,,,,synthetic-mission,3,,1,1,,12345680,,,,,,,,"Sample, ""Wireless""",,,17,,synthetic-device,,001-01,PRIMARY_SERVING,
+bad-time,"12,34567",-98.12345,,,,synthetic-mission,4,,1,1,,12345681,,,-101,,,,,"Sample, ""Wireless""",,,17,,synthetic-device,,001-01,PRIMARY_SERVING,
+
+2026-12-01T11:50:00.125Z,"12,34567",-98.12345,,,,synthetic-mission,1,,1,1,,12345678,,,-104,,,,,"Sample, ""Wireless""",,,17,,synthetic-device,,001-01,PRIMARY_SERVING,
+2026-12-01T11:50:01.125Z,"12,34567",-98.12345,,,,synthetic-mission,2,,1,1,,12345679,,,-103,,,,,"Sample, ""Wireless""",,,17,,synthetic-device,,001-01,PRIMARY_SERVING,

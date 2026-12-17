@@ -1,0 +1,8 @@
+{
+  "reviewed": "2026-11-19",
+  "formats": [
+    {"name": "LTE", "version": "0.6.0", "rows": 4, "recognized": 3, "rejected": 1},
+    {"name": "NR", "version": "0.5.0", "rows": 4, "recognized": 3, "rejected": 1},
+    {"name": "Phone state", "version": "0.4.0", "rows": 4, "recognized": 3, "rejected": 1}
+  ]
+}
